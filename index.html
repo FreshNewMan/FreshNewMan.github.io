@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K2ZVHVXD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name='impact-site-verification' value='bc49cf90-ecb8-42af-8e15-6ac4799eec4d'>
@@ -403,8 +410,8 @@
               <p class="pros">${esc(item.pros)}</p>
               ${item.pitfall ? `<p class="pitfall">${esc(item.pitfall)}</p>` : ""}
               <div class="cta-row">
-                <a class="cta" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer sponsored">${esc(item.ctaText || "查看官网 ↗")}</a>
-                ${item.referralCode ? `<button type="button" class="copy-code-btn" data-code="${esc(item.referralCode)}">复制邀请码：<code>${esc(item.referralCode)}</code></button>` : ""}
+                <a class="cta" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer sponsored" data-tool="${esc(item.name)}">${esc(item.ctaText || "查看官网 ↗")}</a>
+                ${item.referralCode ? `<button type="button" class="copy-code-btn" data-code="${esc(item.referralCode)}" data-tool="${esc(item.name)}">复制邀请码：<code>${esc(item.referralCode)}</code></button>` : ""}
               </div>
             </article>
           `).join("");
@@ -437,12 +444,26 @@
         <span>有问题欢迎直接去 <a href="${esc(b.xUrl)}" target="_blank" rel="noopener noreferrer">${esc(b.handle)}</a> 留言交流</span>
       `;
 
-      // 5. One-click copy referral code
+      // 5. Affiliate click tracking & one-click copy referral code
       document.addEventListener("click", function (e) {
+        const cta = e.target.closest(".cta");
+        if (cta && typeof window.gtag === "function") {
+          window.gtag("event", "affiliate_click", {
+            tool_name: cta.getAttribute("data-tool") || cta.textContent.trim(),
+            link_url: cta.getAttribute("href") || ""
+          });
+        }
+
         const btn = e.target.closest(".copy-code-btn");
         if (!btn) return;
         const code = btn.getAttribute("data-code") || "";
         if (!code) return;
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "copy_referral_code", {
+            tool_name: btn.getAttribute("data-tool") || "",
+            referral_code: code
+          });
+        }
         const done = () => {
           const orig = btn.innerHTML;
           btn.textContent = "✅ 已复制邀请码：" + code;
