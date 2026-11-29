@@ -671,6 +671,7 @@
             </ul>
             <div class="cta-row">
               <a class="cta" href="${esc(ft.downloadUrl)}" download data-tool="download:${esc(ft.name)}">${esc(ft.downloadText)}</a>
+              ${ft.guideUrl ? `<a class="copy-code-btn" href="${esc(ft.guideUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" data-tool="guide:${esc(ft.name)}">${esc(ft.guideText || "查看使用教程 ↗")}</a>` : ""}
               <a class="copy-code-btn" href="${esc(b.xUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">${esc(ft.followText)}</a>
             </div>
           </section>
