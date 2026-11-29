@@ -19,6 +19,24 @@ window.SITE_CONFIG = {
       "透明说明：本页部分按钮包含官方推荐 / 返佣链接（Affiliate）。通过这些链接注册或购买不会增加你的任何费用（部分还自带官方立减或话费奖励），同时能支持我继续掏钱实测更多工具，感谢支持。"
   },
 
+  // 预留的「自研免费工具」展示位（等你的插件打磨好后，把 enabled 改成 true 即可一键上线！）
+  featuredTool: {
+    enabled: false,
+    badge: "作者自研 · 免费开源",
+    version: "v1.0",
+    name: "X 双向互动检测助手 (Reciprocity Radar)",
+    summary: "纯本地、零风控统计你对每个关注的人回复/互动了多少次，以及对方回复了你多少次。一眼找出双向互暖铁粉、宝藏回访与未回关账号。",
+    highlights: [
+      "100% 本地浏览器运行，不调 X 私有接口",
+      "支持 X 官方存档 tweets.js 1 秒导入全量历史",
+      "支持纯净搜索极速采集与限流断点续采",
+      "内置未回关连续核对队列，手动确认后自动跳下一位"
+    ],
+    downloadUrl: "./downloads/x-reciprocity-tracker-v1.0.zip",
+    downloadText: "免费下载插件包 (Chrome / Edge)",
+    followText: "关注 @yunjuminx 获取更新 ↗"
+  },
+
   categories: [
     {
       id: "esim",
