@@ -14,7 +14,7 @@ window.SITE_CONFIG = {
     tagline: "国内安稳用 AI · 美国保号 eSIM · 原生 IP 实测避坑清单",
     intro:
       "这里只收录我自己真金白银花钱买过、长期在用的海外工具与服务。不吹不黑，只写真实使用体验和踩过的坑。",
-    updatedAt: "2026-11-29",
+    updatedAt: "2026-11-30",
     disclosure:
       "透明说明：本页部分按钮包含官方推荐 / 返佣链接（Affiliate）。通过这些链接注册或购买不会增加你的任何费用（部分还自带官方立减或话费奖励），同时能支持我继续掏钱实测更多工具，感谢支持。"
   },
@@ -23,7 +23,7 @@ window.SITE_CONFIG = {
   featuredTool: {
     enabled: true,
     badge: "作者自研 · 免费开源",
-    version: "v1.0",
+    version: "v1.0.1",
     name: "将心比心 for X（双向互动检测助手）",
     summary: "纯本地、零风控记录你与每个关注者的双向回复与互动，珍惜真正双向奔赴的人，一眼看出双向铁粉、宝藏回访与未回关账号。",
     highlights: [
@@ -33,7 +33,7 @@ window.SITE_CONFIG = {
       "内置未回关连续核对队列，手动确认取关后自动跳下一位"
     ],
     downloadUrl: "./downloads/x-reciprocity-tracker-v1.0.zip",
-    downloadText: "免费下载插件包 v1.0 (Chrome / Edge)",
+    downloadText: "免费下载插件包 v1.0.1 (Chrome / Edge)",
     guideUrl: "https://x.com/yunjuminx/status/2126970282967728501",
     guideText: "查看图文安装教程 ↗",
     followText: "关注 @yunjuminx 获取更新 ↗"
